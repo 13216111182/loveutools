@@ -44,30 +44,11 @@ function ModeSegment({
   value: CompressMode;
   onChange: (value: CompressMode) => void;
 }) {
-  const activeIndex = Math.max(
-    0,
-    MODES.findIndex((option) => option.id === value),
-  );
-
   return (
-    <div className="flex flex-col gap-1.5">
-      <span className="text-[11px] font-bold tracking-[0.16em] text-white/70 uppercase">
-        Compress mode
-      </span>
-      <div
-        role="tablist"
-        aria-label="Compress mode"
-        className="segment-track relative grid grid-cols-3 rounded-md p-1"
-      >
-        <span
-          aria-hidden
-          className="segment-thumb pointer-events-none absolute top-1 bottom-1 left-1 rounded-md transition-transform duration-200 ease-out"
-          style={{
-            width: "calc((100% - 0.5rem) / 3)",
-            transform: `translateX(${activeIndex * 100}%)`,
-          }}
-        />
-        {MODES.map((option) => {
+    <div className="flex flex-wrap items-center justify-end gap-2">
+      <span className="text-[13px] text-white/80">Compress mode</span>
+      <div role="tablist" aria-label="Compress mode" className="flex items-center">
+        {MODES.map((option, index) => {
           const active = option.id === value;
           return (
             <button
@@ -80,10 +61,12 @@ function ModeSegment({
                 event.stopPropagation();
                 onChange(option.id);
               }}
-              className={`relative z-10 cursor-pointer rounded-md px-1.5 py-2.5 text-center text-[12px] font-bold whitespace-nowrap transition-colors duration-200 sm:px-2 sm:text-[13px] ${
+              className={`cursor-pointer border px-3 py-1 text-[13px] whitespace-nowrap transition ${
+                index > 0 ? "-ml-px" : ""
+              } ${
                 active
-                  ? "text-white"
-                  : "text-ink-muted hover:bg-black/[0.04] hover:text-ink"
+                  ? "relative z-[1] border-mint bg-mint-soft font-semibold text-mint-dark"
+                  : "border-white/80 bg-white/95 text-ink-muted hover:text-ink"
               }`}
             >
               {option.label}
@@ -162,32 +145,27 @@ function CustomPanel({
   const sizeActive = strategy === "targetSize";
 
   return (
-    <div className="custom-panel relative overflow-hidden rounded-md border border-white/14 bg-white/[0.96] shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]">
-      <button
-        type="button"
-        onClick={onCollapse}
-        className="absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1 rounded px-1.5 py-1 text-[11px] font-bold text-ink-muted transition hover:bg-black/[0.04] hover:text-ink"
-      >
-        Collapse
-        <svg
-          width="10"
-          height="10"
-          viewBox="0 0 10 10"
-          fill="none"
-          aria-hidden
-          className="opacity-70"
+    <div className="custom-panel relative overflow-hidden rounded-md border border-black/10 bg-white">
+      <div className="flex justify-end border-b border-black/[0.06] px-2 py-1.5">
+        <button
+          type="button"
+          onClick={onCollapse}
+          className="inline-flex items-center gap-1 rounded border border-black/15 bg-white px-2 py-0.5 text-[12px] text-ink-muted transition hover:border-black/30 hover:text-ink"
         >
-          <path
-            d="M2 6.5L5 3.5L8 6.5"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </button>
+          Collapse
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden>
+            <path
+              d="M2 6.5L5 3.5L8 6.5"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
 
-      <div className="grid md:grid-cols-2">
+      <div className="setting-split">
         {/* Quality strategy */}
         <div
           className={`border-b border-black/[0.06] p-4 pr-5 transition-opacity md:border-r md:border-b-0 ${
@@ -209,7 +187,7 @@ function CustomPanel({
 
           <div className="space-y-3.5 pl-6">
             <div className="flex items-center gap-3">
-              <span className="w-[52px] shrink-0 text-[12px] font-semibold text-ink-muted">
+              <span className="w-[76px] shrink-0 text-[12px] text-ink-muted">
                 Quality
               </span>
               <input
@@ -244,8 +222,8 @@ function CustomPanel({
             </div>
 
             <div className="flex items-center gap-3">
-              <span className="w-[52px] shrink-0 text-[12px] font-semibold text-ink-muted">
-                Res.
+              <span className="w-[76px] shrink-0 text-[12px] text-ink-muted">
+                Resolution
               </span>
               <select
                 disabled={!qualityActive}
@@ -264,7 +242,7 @@ function CustomPanel({
             </div>
 
             <div className="flex items-start gap-3">
-              <span className="mt-0.5 w-[52px] shrink-0 text-[12px] font-semibold text-ink-muted">
+              <span className="mt-0.5 w-[76px] shrink-0 text-[12px] text-ink-muted">
                 Format
               </span>
               <FormatRadios
@@ -297,10 +275,10 @@ function CustomPanel({
 
           <div className="space-y-3.5 pl-6">
             <div className="flex items-center gap-3">
-              <span className="w-[72px] shrink-0 text-[12px] font-semibold text-ink-muted">
+              <span className="w-[76px] shrink-0 text-[12px] text-ink-muted">
                 Target
               </span>
-              <div className="flex h-8 min-w-0 flex-1 items-center rounded border border-black/10 bg-white px-2">
+              <div className="flex h-8 w-[92px] shrink-0 items-center rounded border border-black/10 bg-white px-2">
                 <input
                   type="number"
                   min={10}
@@ -320,11 +298,14 @@ function CustomPanel({
                   KB
                 </span>
               </div>
+              <span className="min-w-0 text-[11px] leading-snug text-ink-muted">
+                Actual size can differ a little from this target.
+              </span>
             </div>
 
             <div className="flex items-center gap-3">
-              <span className="w-[72px] shrink-0 text-[12px] font-semibold text-ink-muted">
-                Res.
+              <span className="w-[76px] shrink-0 text-[12px] text-ink-muted">
+                Resolution
               </span>
               <select
                 disabled={!sizeActive}
@@ -343,15 +324,16 @@ function CustomPanel({
             </div>
 
             <div className="flex items-start gap-3">
-              <span className="mt-0.5 w-[72px] shrink-0 text-[12px] font-semibold text-ink-muted">
+              <span className="mt-0.5 w-[76px] shrink-0 text-[12px] text-ink-muted">
                 Format
               </span>
-              <div className="min-w-0">
-                <p className="text-[13px] font-bold text-ink">JPG</p>
-                <p className="mt-0.5 text-[11px] leading-snug text-ink-muted">
-                  Target-size mode currently supports JPG only.
-                </p>
-              </div>
+              <p className="min-w-0 text-[13px] leading-snug text-ink">
+                JPG
+                <span className="text-[11px] font-normal text-ink-muted">
+                  {" "}
+                  (this mode only supports JPG)
+                </span>
+              </p>
             </div>
           </div>
         </div>
@@ -365,6 +347,7 @@ export default function HeroUpload() {
   const runIdRef = useRef(0);
   const sourceFilesRef = useRef<File[]>([]);
   const [dragging, setDragging] = useState(false);
+  const dragDepth = useRef(0);
   const [mode, setMode] = useState<CompressMode>("custom");
   const [customOpen, setCustomOpen] = useState(true);
   const [customStrategy, setCustomStrategy] =
@@ -440,27 +423,39 @@ export default function HeroUpload() {
       if (incoming.length === 0) return;
 
       const valid = incoming.filter(isAcceptedImage);
-      if (valid.length === 0) {
-        setError("Please drop PNG, JPEG, or WebP images.");
-        return;
+      const rejected = incoming.length - valid.length;
+      const oversized = valid.filter((file) => file.size > MAX_FILE_BYTES);
+      const usable = valid.filter((file) => file.size <= MAX_FILE_BYTES);
+      const notes: string[] = [];
+      if (rejected > 0) {
+        notes.push(
+          `Skipped ${rejected} file${rejected === 1 ? "" : "s"} that ${rejected === 1 ? "isn't" : "aren't"} PNG, JPEG, or WebP.`,
+        );
       }
-
-      const oversized = valid.find((file) => file.size > MAX_FILE_BYTES);
-      if (oversized) {
-        setError(`Each image must be under 5 MB. “${oversized.name}” is too large.`);
+      if (oversized.length === 1) {
+        notes.push(`“${oversized[0].name}” is over 5 MB and was skipped.`);
+      } else if (oversized.length > 1) {
+        notes.push(`${oversized.length} images are over 5 MB and were skipped.`);
+      }
+      if (usable.length === 0) {
+        setError(notes.join(" ") || "Please drop PNG, JPEG, or WebP images.");
         return;
       }
 
       const room = Math.max(0, MAX_FILES - sourceFiles.length);
-      const batch = valid.slice(0, room);
-      if (batch.length < valid.length) {
-        setError(`Up to ${MAX_FILES} images at a time. Extra files were skipped.`);
+      const batch = usable.slice(0, room);
+      if (batch.length < usable.length) {
+        notes.push(`Up to ${MAX_FILES} images at a time. Extra files were skipped.`);
       }
-      if (batch.length === 0) return;
+      if (batch.length === 0) {
+        setError(notes.join(" ") || `Up to ${MAX_FILES} images at a time.`);
+        return;
+      }
 
       const merged = [...sourceFiles, ...batch].slice(0, MAX_FILES);
       setSourceFiles(merged);
       await runCompression(batch, false);
+      if (notes.length > 0) setError(notes.join(" "));
     },
     [runCompression, sourceFiles],
   );
@@ -530,7 +525,7 @@ export default function HeroUpload() {
 
   return (
     <div className="glass-panel animate-rise w-full max-w-[960px] rounded-xl px-4 pt-2 pb-4 sm:px-5 sm:pt-2.5 sm:pb-5">
-      <div className="mb-4 space-y-3 rounded-lg border border-white/10 bg-black/40 px-3.5 pt-2 pb-3.5 backdrop-blur-sm sm:px-4 sm:pt-2">
+      <div className="mb-4 space-y-2">
         <ModeSegment value={mode} onChange={handleModeChange} />
 
         <div
@@ -625,17 +620,22 @@ export default function HeroUpload() {
         }}
         onDragEnter={(event) => {
           event.preventDefault();
+          dragDepth.current += 1;
           setDragging(true);
         }}
         onDragOver={(event) => {
           event.preventDefault();
-          setDragging(true);
+          if (!dragging) setDragging(true);
         }}
         onDragLeave={(event) => {
           event.preventDefault();
-          setDragging(false);
+          dragDepth.current = Math.max(0, dragDepth.current - 1);
+          if (dragDepth.current === 0) setDragging(false);
         }}
-        onDrop={onDrop}
+        onDrop={(event) => {
+          dragDepth.current = 0;
+          onDrop(event);
+        }}
         onClick={() => inputRef.current?.click()}
         className={`group relative flex min-h-[130px] cursor-pointer flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-white/45 bg-[linear-gradient(180deg,rgba(255,255,255,0.09),rgba(0,0,0,0.3))] px-5 py-5 text-center transition sm:min-h-[150px] sm:px-8 sm:py-6 ${
           dragging ? "dropzone-active" : "hover:border-white/70 hover:bg-black/30"
@@ -671,7 +671,7 @@ export default function HeroUpload() {
         <p className="relative z-[1] mt-1.5 max-w-md text-xs leading-relaxed text-white/75 sm:text-sm">
           Up to {MAX_FILES} images, max 5 MB each · PNG, JPEG, WebP
         </p>
-        <span className="relative z-[1] mt-3.5 rounded-2xl bg-mint px-5 py-2 text-sm font-bold text-white shadow-[0_10px_28px_rgba(6,146,229,0.28)] transition duration-200 group-hover:bg-mint-dark sm:px-6">
+        <span className="relative z-[1] mt-3.5 rounded-2xl bg-mint px-5 py-2 text-sm font-bold text-white shadow-[0_10px_28px_rgba(229,50,45,0.28)] transition duration-200 group-hover:bg-mint-dark sm:px-6">
           {busy || pending ? "Working…" : "Choose images"}
         </span>
         <input

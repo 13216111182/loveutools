@@ -81,10 +81,10 @@ export default function Testimonials() {
                   height={50}
                   className="h-[50px] w-[50px] rounded-md object-cover"
                 />
-                <span>
+                <div>
                   <p className="text-[15px] text-ink-body">{item.name}</p>
                   <p className="text-[15px] text-ink-body">{item.role}</p>
-                </span>
+                </div>
               </figcaption>
             </figure>
           ))}

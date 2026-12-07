@@ -7,7 +7,7 @@
 export default function FormatStrip() {
   return (
     <section className="relative overflow-hidden border-y border-black/[0.06] bg-surface px-5 py-11 sm:px-8">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(6,146,229,0.35),transparent)]" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(229,50,45,0.35),transparent)]" />
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-7 lg:flex-row lg:justify-between">
         <p className="max-w-sm text-center text-sm leading-relaxed font-medium text-ink-muted lg:text-left">
           Built for the formats you actually ship — compress or convert in one pass.

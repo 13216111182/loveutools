@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Manrope, Nunito } from "next/font/google";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -14,7 +15,9 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
-  title: "LiteImg – Playful Image Compressor for PNG, JPEG & WebP",
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
+  title: "LiteImg – Free Online Image Compressor for PNG, JPEG & WebP",
   description:
     "Compress PNG, JPEG, and WebP in your browser. No uploads, no login — just lighter images with LiteImg.",
 };

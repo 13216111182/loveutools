@@ -37,7 +37,7 @@ export default function TrustedBy() {
         <div className="relative max-w-xl text-center lg:max-w-[26rem] lg:py-16 lg:text-left xl:max-w-[28rem]">
           <div
             aria-hidden
-            className="pointer-events-none absolute -top-36 right-0 -left-48 bottom-0 -z-10 bg-[radial-gradient(50%_50%_at_40%_45%,rgba(10,149,231,0.12)_0%,rgba(10,149,231,0)_100%)]"
+            className="pointer-events-none absolute -top-36 right-0 -left-48 bottom-0 -z-10 bg-[radial-gradient(50%_50%_at_40%_45%,rgba(229,50,45,0.12)_0%,rgba(229,50,45,0)_100%)]"
           />
           <p className="brand text-[clamp(2rem,6vw,3.15rem)] leading-[1.05] font-bold tracking-[-0.04em] text-ink-body">
             Trusted by teams shipping faster pages around the world

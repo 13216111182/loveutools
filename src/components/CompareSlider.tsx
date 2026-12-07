@@ -11,8 +11,8 @@ export default function CompareSlider() {
       <div className="relative aspect-[16/9] overflow-hidden rounded-[16px] bg-[#e8eaef] shadow-[0_8px_8px_-4px_rgba(18,20,29,0.03),0_20px_24px_-4px_rgba(18,20,29,0.08)]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/compare-original.jpg"
-          alt="Original sample"
+          src="/compare-compressed.jpg"
+          alt="Photo compressed with LiteImg to 520 KB"
           className="absolute inset-0 h-full w-full object-cover"
           draggable={false}
         />
@@ -23,7 +23,7 @@ export default function CompareSlider() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/compare-original.jpg"
-            alt="Compressed sample"
+            alt="Original 2.9 MB photo before compression"
             className="absolute inset-0 h-full w-full object-cover"
             draggable={false}
           />
